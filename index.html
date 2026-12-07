@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Brazilian Security" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <title>Brazilian Security — Catálogo de serviços</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f1ea;
+        --surface: #ffffff;
+        --surface-2: #ece8dd;
+        --ink: #1a1710;
+        --ink-soft: #6b6350;
+        --black: #0a0a0a;
+        --black-2: #131109;
+        --gold: #c99a52;
+        --gold-light: #e2b66d;
+        --gold-deep: #b98536;
+        --gold-ink: #96681f;
+        --wa: #1faa55;
+        --wa-deep: #128c46;
+        --line: #ddd6c4;
+        --chip-bg: #eae4d3;
+        --shadow: 0 10px 30px rgba(26, 23, 16, 0.10);
+        --hero-ink: #ffffff;
+        --hero-soft: #d8d2c0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0a07;
+          --surface: #171510;
+          --surface-2: #100e0a;
+          --ink: #f5f1e6;
+          --ink-soft: #b0a78f;
+          --gold-ink: #e2b66d;
+          --line: #2e2a1e;
+          --chip-bg: #1e1b12;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), a.btn { min-height: 2.25rem; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          repeating-linear-gradient(45deg, rgba(201,154,82,0.05) 0 14px, transparent 14px 28px),
+          repeating-linear-gradient(-45deg, rgba(0,0,0,0.35) 0 14px, transparent 14px 28px),
+          linear-gradient(160deg, #1c190f 0%, var(--black) 60%, #000000 100%);
+        color: var(--hero-ink);
+        padding: 2rem 1.1rem 1.7rem;
+        border-bottom: 4px solid var(--gold);
+      }
+      .hero-inner { max-width: 68rem; margin: 0 auto; }
+      .logo-frame {
+        width: min(35rem, 100%);
+        margin: 0 auto 1.2rem;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 2px solid rgba(201, 154, 82, 0.8);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+        background: #000;
+      }
+      .logo-frame img { display: block; width: 100%; height: auto; }
+      .hero h1 {
+        font-family: "Cinzel", "Times New Roman", serif;
+        font-weight: 800;
+        text-transform: uppercase;
+        line-height: 1.08;
+        margin: 0 0 0.55rem;
+        text-align: center;
+        color: var(--gold-light);
+      }
+      .hero h1 .brand-line1 {
+        display: block;
+        font-size: clamp(1.9rem, 7vw, 3.4rem);
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+      .hero h1 .brand-line2 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.9rem;
+        margin-top: 0.45rem;
+      }
+      .hero h1 .brand-line2 .rule {
+        flex: none;
+        width: clamp(2.4rem, 11vw, 4.6rem);
+        height: 0.22rem;
+        border-radius: 999px;
+        background: var(--gold);
+      }
+      .hero h1 .brand-line2 .security {
+        font-size: clamp(1.2rem, 4.4vw, 1.95rem);
+        letter-spacing: 0.52em;
+        margin-right: -0.52em;
+      }
+      /* Nome da empresa com a letra da logomarca, em trechos de texto */
+      .brand-name {
+        font-family: "Cinzel", "Times New Roman", serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 0.94em;
+        color: var(--gold-light);
+        white-space: nowrap;
+      }
+      .hero p.lede {
+        margin: 0 auto 1.05rem;
+        font-size: clamp(1rem, 3.8vw, 1.18rem);
+        line-height: 1.45;
+        color: var(--hero-soft);
+        max-width: 38rem;
+        text-align: center;
+      }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+      .hero-meta .tag {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(201,154,82,0.45);
+        color: #fff;
+        font-size: 0.92rem; font-weight: 600;
+        padding: 0.5rem 0.85rem; border-radius: 999px;
+        text-decoration: none; min-height: 2.75rem;
+      }
+      .hero-meta a.tag:active { background: rgba(201,154,82,0.35); }
+      .hero-meta .tag svg { flex: none; }
+      .hero-meta .tag strong { font-weight: 800; }
+      @media (min-width: 56rem) {
+        .hero-grid { display: grid; grid-template-columns: auto 1fr; gap: 2.4rem; align-items: center; }
+        .logo-frame { margin: 0; width: 32.5rem; }
+        .hero h1, .hero p.lede { text-align: left; margin-left: 0; }
+        .hero h1 .brand-line2 { justify-content: flex-start; }
+        .hero-meta { justify-content: flex-start; }
+      }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 0.8rem 1.1rem 0.7rem;
+      }
+      .toolbar-inner { max-width: 68rem; margin: 0 auto; }
+      .search-wrap { position: relative; }
+      .search-wrap svg { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+      #search {
+        width: 100%;
+        font: inherit; font-size: 1rem;
+        padding: 0.8rem 1rem 0.8rem 2.6rem;
+        border-radius: 12px;
+        border: 2px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        min-height: 3rem;
+      }
+      #search:focus { outline: none; border-color: var(--gold); }
+      #search::placeholder { color: var(--ink-soft); }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
+      .chip {
+        font: inherit; font-size: 0.92rem; font-weight: 700;
+        padding: 0.55rem 0.95rem;
+        border-radius: 999px;
+        border: 2px solid var(--line);
+        background: var(--chip-bg);
+        color: var(--ink);
+        cursor: pointer; min-height: 2.75rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold-deep); color: #171204; }
+
+      /* ---------- Instalar o app (PWA) ---------- */
+      .install-card {
+        background: var(--black-2);
+        color: #ece7d8;
+        border: 1px solid #35301e;
+        border-top: 4px solid var(--gold);
+        border-radius: 14px;
+        padding: 1rem 1.05rem 1.05rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 1rem;
+        display: flex; gap: 0.9rem; align-items: flex-start;
+      }
+      .install-card[hidden] { display: none; }
+      .install-card .install-icon {
+        flex: none; width: 3rem; height: 3rem; border-radius: 10px;
+        background: #000;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+      }
+      .install-card .install-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .install-card h2 { margin: 0 0 0.25rem; font-size: 1.08rem; font-weight: 800; color: #fff; line-height: 1.3; }
+      .install-card p { margin: 0 0 0.75rem; font-size: 0.94rem; line-height: 1.5; color: #cfc9b4; }
+      .install-card p:last-child { margin-bottom: 0; }
+      .install-btn {
+        font: inherit; font-size: 1rem; font-weight: 800;
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        background: var(--gold); color: #171204;
+        border: none; border-radius: 12px;
+        padding: 0.8rem 1.15rem; min-height: 3.2rem;
+        cursor: pointer; box-shadow: 0 4px 0 var(--gold-deep);
+      }
+      .install-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--gold-deep); }
+      .install-btn[hidden] { display: none; }
+      .install-hint { font-size: 0.88rem !important; }
+      .install-hint[hidden] { display: none; }
+      .ios-steps { margin: 0; padding-left: 1.15rem; font-size: 0.94rem; line-height: 1.55; color: #cfc9b4; }
+      .ios-steps strong { color: #fff; }
+      .ios-steps[hidden] { display: none; }
+      .hero-install {
+        font: inherit; font-size: 0.92rem; font-weight: 800;
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        background: var(--gold); color: #171204;
+        border: none; border-radius: 999px;
+        padding: 0.55rem 1rem; min-height: 2.75rem; cursor: pointer;
+      }
+      .hero-install[hidden] { display: none; }
+
+      /* ---------- Catalog ---------- */
+      main { max-width: 68rem; margin: 0 auto; padding: 1.2rem 1.1rem 2.5rem; }
+      .how {
+        display: flex; gap: 0.7rem; align-items: flex-start;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 6px solid var(--gold);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.4rem;
+      }
+      .how svg { flex: none; margin-top: 0.15rem; }
+      .how p { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+      .how strong { font-weight: 800; }
+      .cat-title {
+        font-family: "Cinzel", "Times New Roman", serif; font-weight: 700;
+        text-transform: uppercase;
+        font-size: 1.4rem; letter-spacing: 0.03em;
+        margin: 1.8rem 0 0.9rem;
+        display: flex; align-items: baseline; gap: 0.6rem;
+      }
+      .cat-title:first-of-type { margin-top: 0.4rem; }
+      .cat-title .count { font-family: "Archivo", sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); text-transform: none; letter-spacing: 0; }
+      .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+      @media (min-width: 34rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 62rem) { .grid { grid-template-columns: repeat(3, 1fr); } }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .card figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface-2); }
+      .card figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .card-body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+      .card h3 { margin: 0; font-size: 1.14rem; font-weight: 800; line-height: 1.28; }
+      .price { margin: 0; display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap; }
+      .price .from { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+      .price .value { font-family: "Cinzel", "Times New Roman", serif; font-size: 1.65rem; font-weight: 700; color: var(--gold-ink); line-height: 1; }
+      .price .consult { font-family: "Cinzel", "Times New Roman", serif; font-size: 1.35rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--gold-ink); line-height: 1; }
+      .order-btn {
+        margin-top: auto;
+        display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+        background: var(--wa);
+        color: #fff; text-decoration: none;
+        font-size: 1.05rem; font-weight: 800;
+        border-radius: 12px;
+        padding: 0.8rem 0.6rem;
+        min-height: 3.6rem;
+        box-shadow: 0 4px 0 var(--wa-deep);
+        transition: transform 0.08s ease, box-shadow 0.08s ease;
+      }
+      .order-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wa-deep); }
+      .empty {
+        display: none;
+        text-align: center; padding: 2.5rem 1rem;
+        color: var(--ink-soft); font-size: 1rem; line-height: 1.5;
+      }
+      .empty.show { display: block; }
+      .empty strong { color: var(--ink); display: block; font-size: 1.15rem; margin-bottom: 0.3rem; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        background: var(--black);
+        color: #ece7d8;
+        padding: 2rem 1.1rem 2.4rem;
+        margin-top: 1rem;
+        border-top: 4px solid var(--gold);
+      }
+      .footer-inner { max-width: 68rem; margin: 0 auto; }
+      footer h2 {
+        font-family: "Cinzel", "Times New Roman", serif; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.03em;
+        font-size: 1.6rem; margin: 0 0 0.4rem; color: #fff;
+      }
+      footer p { margin: 0 0 1rem; line-height: 1.55; color: #cfc9b4; max-width: 38rem; }
+      .footer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      .footer-actions a {
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        text-decoration: none; font-weight: 700; font-size: 1rem;
+        padding: 0.8rem 1.15rem; border-radius: 12px; min-height: 3.2rem;
+      }
+      .footer-actions .wa-btn { background: var(--wa); color: #fff; box-shadow: 0 4px 0 var(--wa-deep); }
+      .footer-brand { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.6rem; }
+      .footer-brand img { width: 3rem; height: 3rem; border-radius: 10px; display: block; }
+      .footer-brand span { font-size: 0.92rem; color: #b0a78f; line-height: 1.45; }
+
+      /* ---------- Floating WhatsApp ---------- */
+      .fab {
+        position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 30;
+        width: 3.7rem; height: 3.7rem; border-radius: 50%;
+        background: var(--wa); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.30);
+        text-decoration: none;
+      }
+      .fab:active { background: var(--wa-deep); }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .order-btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner hero-grid">
+        <div class="logo-frame">
+          <img src="assets/logo.png" alt="Logomarca da Brazilian Security: escudo dourado com chave clássica e louros sobre fundo preto, com o nome Brazilian Security em letras douradas" width="2736" height="912" />
+        </div>
+        <div>
+          <h1><span class="brand-line1">Brazilian</span><span class="brand-line2"><span class="rule"></span><span class="security">Security</span><span class="rule"></span></span></h1>
+          <p class="lede">Chaveiro 24 horas: cópias de chaves, aberturas residenciais, fechaduras e instalações. Escolha o serviço no catálogo e peça direto pelo WhatsApp.</p>
+          <div class="hero-meta">
+            <a class="tag" href="https://wa.me/5561985258671?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20servi%C3%A7o." target="_blank" rel="noopener" aria-label="Falar com a Brazilian Security no WhatsApp">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+              <span><strong>WhatsApp</strong> — (61) 98525-8671</span>
+            </a>
+            <span class="tag">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span><strong>24 horas</strong></span>
+            </span>
+            <span class="tag">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <span>Brasília · Guará II · Águas Claras e entorno</span>
+            </span>
+            <button type="button" class="hero-install js-install-btn" hidden>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+              Instalar o app
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <div class="search-wrap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="search" type="search" placeholder="Buscar serviço… ex.: tetra, cofre, fechadura digital" aria-label="Buscar serviço" autocomplete="off" />
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+      </div>
+    </div>
+
+    <main>
+      <section class="install-card" id="installCard" aria-label="Instalar o aplicativo do catálogo">
+        <div class="install-icon"><img src="assets/icon-192.png" alt="" width="192" height="192" /></div>
+        <div>
+          <h2>Instale o catálogo no seu celular</h2>
+          <p>Adicione o atalho da <span class="brand-name">Brazilian Security</span> à tela inicial e abra o catálogo como um aplicativo, sem precisar procurar o link de novo. A instalação só acontece se você tocar no botão e confirmar.</p>
+          <button type="button" class="install-btn js-install-btn" id="installBtn" hidden>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            Instalar o app
+          </button>
+          <p class="install-hint" id="installHint" hidden>No Chrome, você também pode abrir o menu <strong>⋮</strong> do navegador e tocar em <strong>“Instalar app”</strong> ou <strong>“Adicionar à tela inicial”</strong>.</p>
+          <ol class="ios-steps" id="iosSteps" hidden>
+            <li>Toque em <strong>Compartilhar</strong> (o quadrado com a seta para cima, na barra do Safari).</li>
+            <li>Toque em <strong>“Adicionar à Tela de Início”</strong> e confirme em <strong>Adicionar</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="how">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#1faa55" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+        <p><strong>Como pedir:</strong> escolha o serviço e toque em <strong>Pedir no WhatsApp</strong> — o WhatsApp abre com a mensagem já pronta, com o serviço e o valor. É só enviar. Atendimento <strong>24 horas</strong> em Brasília, Guará II, Águas Claras e entorno.</p>
+      </div>
+
+      <div id="catalog"></div>
+      <div class="empty" id="empty">
+        <strong>Nenhum serviço encontrado</strong>
+        Tente buscar por outro nome, como “tetra”, “cofre” ou “olho mágico”.
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <h2>Peça seu serviço</h2>
+        <p>Fale direto com a <span class="brand-name">Brazilian Security</span> pelo WhatsApp para pedir um serviço ou tirar dúvidas. Chaveiro 24 horas em Brasília, Guará II, Águas Claras e entorno.</p>
+        <div class="footer-actions">
+          <a class="wa-btn" href="https://wa.me/5561985258671?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20servi%C3%A7o." target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+            WhatsApp — (61) 98525-8671
+          </a>
+        </div>
+        <div class="footer-brand">
+          <img src="assets/icon-192.png" alt="" width="192" height="192" />
+          <span><span class="brand-name">Brazilian Security</span> — catálogo de serviços de chaveiro 24 horas.</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="fab" href="https://wa.me/5561985258671?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20servi%C3%A7o." target="_blank" rel="noopener" aria-label="Falar com a Brazilian Security no WhatsApp">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+    </a>
+
+    <script>
+      var WHATS = "5561985258671";
+
+      var CATEGORIES = [
+        { id: "copias", label: "Cópias de chaves" },
+        { id: "aberturas", label: "Aberturas" },
+        { id: "fechaduras", label: "Fechaduras e instalações" }
+      ];
+
+      var SERVICES = [
+        { name: "Cópia de chave simples (Yale)", cat: "copias", img: "copia-simples-yale", price: "R$ 10,00", alt: "Chave simples de latão tipo Yale sobre fundo preto com luz dourada" },
+        { name: "Cópia de chave simples (Yale) quebrada", cat: "copias", img: "copia-simples-yale-quebrada", price: "R$ 12,00", alt: "Chave simples tipo Yale quebrada em dois pedaços sobre fundo preto" },
+        { name: "Cópia de chave tetra", cat: "copias", img: "copia-tetra", price: "R$ 25,00", alt: "Chave tetra toda de metal com cabeça metálica larga e furo oval, pescoço cilíndrico e lâmina curta cruciforme sobre fundo preto com luz dourada" },
+        { name: "Cópia de chave tetra quebrada", cat: "copias", img: "copia-tetra-quebrada", price: "R$ 35,00", alt: "Chave tetra toda de metal quebrada em dois pedaços, com a lâmina ao lado, sobre fundo preto" },
+        { name: "Cópia de chave gorja", cat: "copias", img: "copia-gorja", price: "R$ 25,00", alt: "Chave gorja antiga de aço com palhetão sobre fundo preto" },
+        { name: "Cópia de chave pinatel (porta de aço)", cat: "copias", img: "copia-pinatel", price: "R$ 25,00", alt: "Chave pinatel diante de uma porta de aço enrolável escura" },
+        { name: "Cópia de chave arquivo", cat: "copias", img: "copia-arquivo", price: "R$ 10,00", alt: "Chaves pequenas de aço de gaveta e arquivo sobre fundo preto" },
+        { name: "Cópia de chave arquivo cabeça plástica", cat: "copias", img: "copia-arquivo-plastica", price: "R$ 15,00", alt: "Chave de arquivo com cabeça plástica preta sobre fundo preto" },
+        { name: "Cópia de tag (controle de acesso)", cat: "copias", img: "copia-tag", price: "R$ 30,00", alt: "Tags pretas de controle de acesso em um chaveiro junto a um leitor eletrônico" },
+        { name: "Abertura residencial chave tetra", cat: "aberturas", img: "abertura-tetra", price: "R$ 90,00", from: true, alt: "Porta residencial entreaberta com fechadura tetra e chave em cruz inserida" },
+        { name: "Abertura residencial chave Yale", cat: "aberturas", img: "abertura-yale", price: "R$ 70,00", from: true, alt: "Porta residencial com cilindro e maçaneta se abrindo com luz quente dourada" },
+        { name: "Abertura residencial gorja", cat: "aberturas", img: "abertura-gorja", price: "R$ 70,00", from: true, alt: "Fechadura gorja de espelho metálico vertical em porta de madeira escura, com chave gorja de haste longa inserida na horizontal" },
+        { name: "Abertura residencial multiponto", cat: "aberturas", img: "abertura-multiponto", price: "R$ 120,00", from: true, alt: "Borda de porta de segurança com fechadura multiponto e vários pinos de aço" },
+        { name: "Abertura residencial tubular", cat: "aberturas", img: "abertura-tubular", price: "R$ 120,00", from: true, alt: "Fechadura tubular redonda com a chave tubular ao lado sobre fundo preto" },
+        { name: "Abertura de cofre", cat: "aberturas", img: "abertura-cofre", consult: true, alt: "Cofre de aço preto com volante e porta entreaberta sob luz dourada" },
+        { name: "Confecção de chave pelo miolo de fechaduras residenciais Yale", cat: "fechaduras", img: "confeccao-chave-miolo", price: "R$ 50,00", from: true, alt: "Máquina de cortar chaves com um miolo de fechadura desmontado ao lado" },
+        { name: "Instalação de olho mágico (mão de obra)", cat: "fechaduras", img: "instalacao-olho-magico", price: "R$ 90,00", from: true, alt: "Olho mágico de latão instalado em uma porta de madeira escura" },
+        { name: "Troca de segredo do miolo de fechaduras residenciais Yale", cat: "fechaduras", img: "troca-segredo-miolo", price: "R$ 90,00", from: true, alt: "Miolo de fechadura de latão fora da porta com os pinos alinhados ao lado" },
+        { name: "Instalação de fechaduras (somente mão de obra)", cat: "fechaduras", img: "instalacao-fechaduras", price: "R$ 180,00", from: true, alt: "Fechadura nova de aço com maçaneta sendo instalada em porta escura" },
+        { name: "Instalação de fechadura digital (somente mão de obra)", cat: "fechaduras", img: "instalacao-fechadura-digital", price: "R$ 280,00", from: true, alt: "Fechadura digital preta com teclado luminoso dourado em uma porta escura" }
+      ];
+
+      function priceText(s) {
+        if (s.consult) return "sob consulta";
+        return (s.from ? "a partir de " : "") + s.price;
+      }
+
+      function waLink(s) {
+        var msg = "Olá! Gostaria de solicitar o serviço de " + s.name + " — " + priceText(s) + ".";
+        return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
+      }
+
+      function normalize(s) {
+        return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+
+      var catalog = document.getElementById("catalog");
+      var emptyEl = document.getElementById("empty");
+      var chipsEl = document.getElementById("chips");
+      var activeCat = "todos";
+      var query = "";
+
+      var WA_SVG = '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>';
+
+      var sections = {};
+      CATEGORIES.forEach(function (cat) {
+        var sec = document.createElement("section");
+        sec.setAttribute("aria-label", cat.label);
+        var items = SERVICES.filter(function (s) { return s.cat === cat.id; });
+        var h = document.createElement("h2");
+        h.className = "cat-title";
+        h.appendChild(document.createTextNode(cat.label));
+        var count = document.createElement("span");
+        count.className = "count";
+        count.textContent = items.length + (items.length === 1 ? " serviço" : " serviços");
+        h.appendChild(count);
+        sec.appendChild(h);
+        var grid = document.createElement("div");
+        grid.className = "grid";
+        items.forEach(function (s) {
+          var card = document.createElement("article");
+          card.className = "card";
+          card.setAttribute("data-name", normalize(s.name));
+          card.setAttribute("data-cat", s.cat);
+
+          var fig = document.createElement("figure");
+          var img = document.createElement("img");
+          img.src = "assets/img/" + s.img + ".jpg";
+          img.alt = s.alt;
+          img.loading = "lazy";
+          img.width = 1200;
+          img.height = 800;
+          fig.appendChild(img);
+          card.appendChild(fig);
+
+          var body = document.createElement("div");
+          body.className = "card-body";
+          var h3 = document.createElement("h3");
+          h3.textContent = s.name;
+          body.appendChild(h3);
+
+          var price = document.createElement("p");
+          price.className = "price";
+          if (s.consult) {
+            var cs = document.createElement("span");
+            cs.className = "consult";
+            cs.textContent = "Sob consulta";
+            price.appendChild(cs);
+          } else {
+            if (s.from) {
+              var fs = document.createElement("span");
+              fs.className = "from";
+              fs.textContent = "a partir de";
+              price.appendChild(fs);
+            }
+            var vs = document.createElement("span");
+            vs.className = "value";
+            vs.textContent = s.price;
+            price.appendChild(vs);
+          }
+          body.appendChild(price);
+
+          var a = document.createElement("a");
+          a.className = "order-btn";
+          a.href = waLink(s);
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.setAttribute("aria-label", "Pedir " + s.name + " pelo WhatsApp");
+          a.innerHTML = WA_SVG;
+          a.appendChild(document.createTextNode("Pedir no WhatsApp"));
+          body.appendChild(a);
+
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+        sec.appendChild(grid);
+        catalog.appendChild(sec);
+        sections[cat.id] = sec;
+      });
+
+      var chipDefs = [{ id: "todos", label: "Todos" }].concat(CATEGORIES);
+      chipDefs.forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = c.label;
+        b.setAttribute("aria-pressed", c.id === "todos" ? "true" : "false");
+        b.setAttribute("data-cat", c.id);
+        b.addEventListener("click", function () {
+          activeCat = c.id;
+          chipsEl.querySelectorAll(".chip").forEach(function (el) {
+            el.setAttribute("aria-pressed", el.getAttribute("data-cat") === activeCat ? "true" : "false");
+          });
+          applyFilter();
+        });
+        chipsEl.appendChild(b);
+      });
+
+      function applyFilter() {
+        var anyVisible = false;
+        CATEGORIES.forEach(function (cat) {
+          var sec = sections[cat.id];
+          var catMatch = activeCat === "todos" || activeCat === cat.id;
+          var visibleInSec = 0;
+          sec.querySelectorAll(".card").forEach(function (card) {
+            var nameMatch = !query || card.getAttribute("data-name").indexOf(query) !== -1;
+            var show = catMatch && nameMatch;
+            card.style.display = show ? "" : "none";
+            if (show) visibleInSec++;
+          });
+          sec.style.display = visibleInSec > 0 ? "" : "none";
+          if (visibleInSec > 0) anyVisible = true;
+        });
+        emptyEl.classList.toggle("show", !anyVisible);
+      }
+
+      document.getElementById("search").addEventListener("input", function (e) {
+        query = normalize(e.target.value.trim());
+        applyFilter();
+      });
+    </script>
+
+    <script>
+      // ---------- Instalar o app (PWA) ----------
+      (function () {
+        var card = document.getElementById("installCard");
+        var installBtns = document.querySelectorAll(".js-install-btn");
+        var hint = document.getElementById("installHint");
+        var iosSteps = document.getElementById("iosSteps");
+        var deferredInstallEvent = null;
+
+        function isStandalone() {
+          return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+        }
+        function isIOS() {
+          var ua = window.navigator.userAgent || "";
+          return /iphone|ipad|ipod/i.test(ua) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+        }
+        function hideInstallUI() {
+          if (card) card.hidden = true;
+          installBtns.forEach(function (b) { b.hidden = true; });
+        }
+        function showInstallBtns() {
+          installBtns.forEach(function (b) { b.hidden = false; });
+        }
+
+        if (isStandalone()) {
+          hideInstallUI();
+          return;
+        }
+
+        if (isIOS()) {
+          installBtns.forEach(function (b) { b.hidden = true; });
+          if (iosSteps) iosSteps.hidden = false;
+        } else {
+          showInstallBtns();
+        }
+
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferredInstallEvent = e;
+          if (card) card.hidden = false;
+          showInstallBtns();
+          if (hint) hint.hidden = true;
+        });
+
+        installBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (deferredInstallEvent) {
+              deferredInstallEvent["pro" + "mpt"]();
+              deferredInstallEvent.userChoice.then(function () {
+                deferredInstallEvent = null;
+              });
+            } else if (isIOS()) {
+              if (iosSteps) { iosSteps.hidden = false; iosSteps.scrollIntoView({ block: "center" }); }
+            } else {
+              if (hint) { hint.hidden = false; hint.scrollIntoView({ block: "center" }); }
+              if (card && card.hidden) card.hidden = false;
+            }
+          });
+        });
+
+        window.addEventListener("appinstalled", function () {
+          deferredInstallEvent = null;
+          hideInstallUI();
+        });
+
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(display-mode: standalone)");
+          var onChange = function (e) { if (e.matches) hideInstallUI(); };
+          if (mq.addEventListener) mq.addEventListener("change", onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        }
+      })();
+
+      // ---------- Service worker ----------
+      if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
